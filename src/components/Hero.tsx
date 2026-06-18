@@ -10,6 +10,10 @@ export default function Hero() {
         }}
       >
         <div
+          className="absolute inset-0 rounded-full"
+          style={{ background: "conic-gradient(from 0deg, rgba(255,255,255,0.22), transparent 50deg)" }}
+        />
+        <div
           className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
           style={{ background: "var(--amber)" }}
         >
