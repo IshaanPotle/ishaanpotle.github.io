@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ishaan Potle - the war room
 
-## Getting Started
+An interactive Three.js portfolio: pick up objects on a world-map table, open
+project worlds, explore the papers, or use the plain-text list.
 
-First, run the development server:
+Production URL: **https://ishaanpotle.github.io/**
 
-```bash
+The homepage at `/` is the war room. `/table` remains an alternate entry point.
+The site is a Next.js static export hosted on GitHub Pages; no application server
+or API keys are needed.
+
+## Local development
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000/. Edit content in [src/data/work.ts](./src/data/work.ts),
+not in the scene code. Yatra One and Mukta are self-hosted by `next/font`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validate and deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+```
 
-## Learn More
+The build creates `out/`, including `index.html` and the static scripts, fonts
+and assets. Preview that directory with a static HTTP server rather than
+`next start`.
 
-To learn more about Next.js, take a look at the following resources:
+The [Pages workflow](./.github/workflows/deploy.yml) installs dependencies, lints,
+builds, and deploys `out/` whenever `main` changes. Work on a branch, and only
+publish with the owner's approval.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scene behavior
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Click an object or pin to open its world or information card.
+- Drag to move objects or orbit the table; scroll to zoom.
+- Press Escape or use the on-screen control to return.
+- Sound starts only after interacting with the tanpura.
+- If WebGL or WebAssembly fails, the content opens in a readable list.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Read [docs/HANDOFF.md](./docs/HANDOFF.md) for the design decisions, verified
+content, scene structure, and performance constraints.

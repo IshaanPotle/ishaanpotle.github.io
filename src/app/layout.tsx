@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Mukta, Yatra_One } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Shared by the homepage and /table so both use the same self-hosted lettering.
+const display = Yatra_One({ weight: "400", subsets: ["latin", "devanagari"], variable: "--font-display" });
+const body = Mukta({ weight: ["400", "600"], subsets: ["latin", "devanagari"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   title: "Ishaan Potle",
-  description: "Data scientist, builder, polymath.",
+  description: "An interactive table of machine learning, C++, research, music, and the world I follow.",
 };
 
 export default function RootLayout({
@@ -25,7 +19,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
