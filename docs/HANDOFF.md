@@ -9,10 +9,11 @@ Turn this portfolio into a memorable 3D site. The owner asked for 3D interaction
 ## Current state
 
 - **Chosen concept: the war room table** (2026-12-17), now with a **whole-world map** (Equal Earth projection, about 15,800 tiles).
-- **Homepage deployment authorized on 2026-12-24:** the owner requested the interactive war room at exactly https://ishaanpotle.github.io/. The deployment change is on `deploy/war-room-homepage`: `/` now renders the war room, and `/table` is retained as a non-indexed alternate entry point.
+- **Live as of 2026-12-24:** the owner authorized deployment at exactly https://ishaanpotle.github.io/. The tested `deploy/war-room-homepage` change was fast-forwarded to `main`, and [Pages run 51663556713](https://github.com/IshaanPotle/ishaanpotle.github.io/actions/runs/51663556713) successfully deployed source commit `36c424c7081eb19e75eb41305cd9ba9f571fd409`. `/` renders the interactive war room; `/table` remains a non-indexed alternate entry point.
 - Yatra One and Mukta now load in the shared root layout. The homepage has the production canonical URL and no `noindex` directive. The original placeholder landing-page components remain in the source but are not rendered at `/`.
 - The existing GitHub Pages workflow deploys the static `out/` export when `main` changes; it now runs lint before building. The scene requires Three.js and Rapier, already recorded in the dependency lockfile. There are no server routes or runtime API keys.
 - Production-export checks passed: lint/build, root metadata and assets, 1024px desktop and 390px mobile layouts, opening/closing the cargo-ship world, all twelve list entries and five links, Escape navigation, the `/table` alias, and the readable fallback under a simulated WebGL failure. No uncaught errors or failed asset requests occurred during normal desktop/mobile checks.
+- Live verification passed at the exact production root: all fifteen initial scripts/styles/fonts returned HTTP 200; the scene reached `ready`; the cargo-ship world opened and returned; the twelve-item mobile list scrolled without horizontal overflow. There were no uncaught errors or failed asset requests during the live browser check.
 - **Every part of the owner's life is a world.** Clicking an object or pin turns the map into one: food supply becomes a ship, money laundering a coin, MLX meshing gears, the Mumbai air paper a skyline in smog, the disaster tweets paper a lighthouse, the podcast a microphone, music a record, geopolitics a globe, education a cap on books, documentaries a film camera. The incoming paper and the tanpura open cards only.
 - On the map, objects sit in meaningful places (the microphone in New York, the chip in California) and are kept away from India so it stays readable. The smog over Mumbai *is* the air quality paper: clicking it opens that world. A gold thread runs from a ring at Mumbai to the Stony Brook pin, and six red threads run from Delhi to capitals.
 - Speed: about 60 fps at Retina resolution in Chrome on an Apple M3, including opening worlds. **Not checked:** real phones, Safari, Firefox, or how the tanpura sounds.
@@ -125,8 +126,8 @@ Performance figures in these READMEs have not been verified.
 
 ## Next step
 
-Publish the tested homepage change through the existing Pages workflow, then
-verify the deployed root URL and asset loading. The owner has authorized this
-deployment; no separate profile-README change is required because its portfolio
-link already points to the production root. Keep further scene refinements
-separate, and do not start new worlds unprompted.
+The war room is deployed and verified at the requested root URL. No separate
+profile-README change is required because its portfolio link already points
+there. Gather feedback on the live experience before making further refinements;
+do not start new worlds unprompted. Future production changes still require the
+owner's approval.
